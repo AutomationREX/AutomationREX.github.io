@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const text = {
+  fr: {
+    title: 'À propos',
+    paragraphs: [
+      "Je m'appelle Laurent. Je suis SysAdmin / DevOps : au quotidien, je travaille sur Windows Server, PowerShell, la virtualisation et l'automatisation.",
+      "iT-REXpert est mon blog. Le T-Rex à lunettes qui vous accueille est le dino de l'IT : il symbolise la façon dont on apprend ce métier, à coups de retours d'expérience, de tests et d'erreurs corrigées.",
+      "J'y partage ce que je découvre : scripts PowerShell, déploiement et supervision, automatisation de la maison connectée, et les pièges rencontrés en chemin. Les articles sont publiés en français, en anglais et en portugais européen.",
+      "Mon laboratoire personnel tourne sous Proxmox VE, avec un petit domaine Active Directory et des automatisations autour de Homey et Home Assistant. C'est là que je teste avant d'écrire.",
+    ],
+    links: 'Retrouvez-moi sur LinkedIn, sur X et sur GitHub.',
+  },
+  en: {
+    title: 'About',
+    paragraphs: [
+      "My name is Laurent. I work as a SysAdmin / DevOps engineer: day to day, I work with Windows Server, PowerShell, virtualisation and automation.",
+      "iT-REXpert is my blog. The T-Rex with glasses who greets you is the IT dino: it stands for the way this job is learned, through field experience, testing and fixing mistakes.",
+      "I share what I discover: PowerShell scripts, deployment and monitoring, smart-home automation, and the pitfalls I run into along the way. Articles are published in French, English and European Portuguese.",
+      "My personal lab runs on Proxmox VE, with a small Active Directory domain and automations around Homey and Home Assistant. That is where I test before I write.",
+    ],
+    links: 'Find me on LinkedIn, on X and on GitHub.',
+  },
+  'pt-pt': {
+    title: 'Sobre',
+    paragraphs: [
+      "Chamo-me Laurent. Sou SysAdmin / DevOps: no dia a dia, trabalho com Windows Server, PowerShell, virtualização e automatização.",
+      "O iT-REXpert é o meu blogue. O T-Rex de óculos que o recebe é o dinossauro da IT: representa a forma como se aprende esta profissão, com experiência no terreno, testes e erros corrigidos.",
+      "Partilho o que descubro: scripts PowerShell, implementação e monitorização, automatização da casa inteligente e os problemas que encontro pelo caminho. Os artigos são publicados em francês, inglês e português europeu.",
+      "O meu laboratório pessoal corre em Proxmox VE, com um pequeno domínio Active Directory e automatizações com Homey e Home Assistant. É aí que testo antes de escrever.",
+    ],
+    links: 'Encontre-me no LinkedIn, no X e no GitHub.',
+  },
+}[lang];
+const alternates = { en: '/about/', fr: '/fr/about/', 'pt-pt': '/pt-pt/about/' } as const;
+---
+<Base lang={lang} title={text.title} alternates={alternates}>
+  <div class="about">
+    <img class="avatar" src="/img/it-rexpert-avatar.jpg" alt="iT-REXpert" width="512" height="512" />
+    <div>
+      <h1>{text.title}</h1>
+    </div>
+  </div>
+  <div class="about-body">
+    {text.paragraphs.map((p) => <p>{p}</p>)}
+    <p>{text.links} <a href="https://github.com/AutomationREX" rel="me noopener" target="_blank">GitHub</a></p>
+  </div>
+</Base>

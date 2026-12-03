@@ -1,0 +1,45 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ui, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  // Lien vers la même page dans chaque langue (clé = langue)
+  alternates: Partial<Record<Lang, string>>;
+}
+const { lang, title, description, alternates } = Astro.props;
+const t = ui[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {t.siteTitle}</title>
+    <meta name="description" content={description ?? t.tagline} />
+    {Object.entries(alternates).map(([l, href]) => (
+      <link rel="alternate" hreflang={l} href={href} />
+    ))}
+    <meta property="og:type" content={Astro.url.pathname.includes('/posts/') ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description ?? t.tagline} />
+    <meta property="og:image" content={new URL('/img/it-rexpert-og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} · ${t.siteTitle}`} />
+    <meta name="twitter:image" content={new URL('/img/it-rexpert-og.jpg', Astro.site)} />
+    <link rel="icon" type="image/png" sizes="512x512" href="/img/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header lang={lang} alternates={alternates} />
+    <main class="container"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,8 @@
+---
+import About from '../../views/About.astro';
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'pt-pt' } }];
+}
+const { lang } = Astro.params;
+---
+<About lang={lang} />

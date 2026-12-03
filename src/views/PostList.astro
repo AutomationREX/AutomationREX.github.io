@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = (await getCollection('posts', (p) => p.data.lang === lang))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const alternates = { en: '/posts/', fr: '/fr/posts/', 'pt-pt': '/pt-pt/posts/' } as const;
+const title = t.nav[0].label;
+---
+<Base lang={lang} title={title} alternates={alternates}>
+  <h1>{title}</h1>
+
+  <div class="search-box">
+    <label for="post-search" class="sr-only">{t.search.label}</label>
+    <input id="post-search" type="search" placeholder={t.search.placeholder} autocomplete="off" />
+    <button type="button" id="search-clear" class="btn-primary-dino">{t.search.clear}</button>
+  </div>
+
+
+  <p class="meta" id="search-count" aria-live="polite"></p>
+  <p class="meta" id="search-none" hidden>{t.search.none}</p>
+
+  <div id="post-list">
+    {posts.map((p) => (
+      <div class="post-item" data-tags={p.data.tags.join('|').toLowerCase()}
+        data-text={`${p.data.title} ${p.data.description} ${p.data.tags.join(' ')}`.toLowerCase()}>
+        <PostCard post={p} lang={lang} />
+      </div>
+    ))}
+  </div>
+</Base>
+
+<script>
+  // Filtre texte + tags (sans rechargement de page)
+  const input = document.getElementById('post-search') as HTMLInputElement;
+  const clear = document.getElementById('search-clear') as HTMLButtonElement;
+  const chips: HTMLButtonElement[] = [];
+  const items = [...document.querySelectorAll<HTMLElement>('.post-item')];
+  const count = document.getElementById('search-count') as HTMLElement;
+  const none = document.getElementById('search-none') as HTMLElement;
+  const active = new Set<string>();
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) {
+      const okText = !q || (el.dataset.text ?? '').includes(q);
+      const tags = (el.dataset.tags ?? '').split('|');
+      const okTags = [...active].every((t) => tags.includes(t.toLowerCase()));
+      const ok = okText && okTags;
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(active.has(c.dataset.tag ?? ''))));
+    none.hidden = shown !== 0;
+    count.textContent = `${shown} / ${items.length}`;
+  }
+
+  input.addEventListener('input', apply);
+  clear.addEventListener('click', () => { input.value = ''; active.clear(); apply(); input.focus(); });
+  // Ouverture depuis la page Tags : ?tag=... pré-sélectionne le tag
+  const preset = new URLSearchParams(location.search).get('tag');
+  if (preset) active.add(preset);
+  apply();
+</script>

@@ -1,0 +1,161 @@
+/* Charte iT-REXpert — section 8 du guide technique + règles des sections 3, 4 et 5 */
+:root {
+  --bg-main: #070d14;
+  --bg-surface: #0f1a26;
+  --border-subtle: #1e3246;
+  --accent-green: #39d98a;
+  --accent-cyan: #22b8cf;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-main);
+  /* Motif discret de pistes de circuit imprimé, faible opacité */
+  background-image:
+    linear-gradient(rgba(34, 184, 207, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 217, 138, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+
+h1, h2, h3, .brand-title { font-family: var(--font-display); }
+
+code, pre {
+  font-family: var(--font-mono);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+code { padding: 0 .3em; }
+pre { padding: 1rem; overflow: auto; }
+
+a { color: var(--accent-green); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: .75rem 0;
+}
+.bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { color: var(--accent-green); font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+nav a { margin-right: 1rem; color: var(--text-primary); text-decoration: none; }
+nav a:hover { color: var(--accent-cyan); }
+
+/* Sélecteur de langue visible (charte, section 5) */
+.lang-switch { display: flex; gap: .5rem; flex-wrap: wrap; }
+.lang-switch a {
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: .15rem .55rem;
+  font-size: .85rem;
+  text-decoration: none;
+}
+.lang-switch a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.lang-switch a[aria-current] { color: var(--bg-main); background: var(--accent-green); border-color: var(--accent-green); }
+
+.banner { display: block; max-width: 1100px; margin: .75rem auto 0; padding: 0 1.25rem; }
+.banner img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-subtle); }
+.hero { padding: 2.5rem 0 1rem; }
+.hero h1 { color: var(--accent-green); margin-bottom: .25rem; }
+
+.meta { color: var(--text-secondary); font-size: .9rem; }
+
+/* Cartes d'articles */
+.card, .card-dino {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+.card h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.card h2 a { color: var(--text-primary); text-decoration: none; }
+.card h2 a:hover { color: var(--accent-green); }
+
+.callout-sysadmin {
+  border-left: 3px solid var(--accent-green);
+  background-color: var(--bg-surface);
+  padding: .9rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.btn-primary-dino {
+  background-color: var(--accent-green);
+  color: var(--bg-main);
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: .55rem 1rem;
+  cursor: pointer;
+}
+.btn-primary-dino:hover { background-color: var(--accent-cyan); }
+
+/* Badges & tags (pilules sobres) */
+.badge-devops, .tags li {
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 999px;
+  padding: .2rem .65rem;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  list-style: none;
+}
+.tags { display: flex; gap: .5rem; padding: 0; flex-wrap: wrap; }
+
+.post h1 { color: var(--text-primary); }
+.related { margin-top: 3rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem; }
+
+.site-footer {
+  color: var(--text-secondary);
+  font-size: .9rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 3rem;
+}
+
+.about { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; border: 2px solid var(--accent-green); object-fit: cover; }
+
+/* Recherche et nuage de tags */
+.search-box { display: flex; gap: .5rem; margin: 1.5rem 0 1rem; }
+.search-box input {
+  flex: 1; background: var(--bg-surface); color: var(--text-primary);
+  border: 1px solid var(--border-subtle); border-radius: 6px; padding: .55rem .8rem; font: inherit;
+}
+.search-box input:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; justify-content: center; padding: 1rem; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface); }
+.tag-chip {
+  background: none; border: none; cursor: pointer; font-family: var(--font-mono); line-height: 1.2;
+  color: var(--accent-cyan); padding: .15rem .3rem; border-radius: 4px;
+}
+.tag-chip:hover { color: var(--accent-green); }
+.tag-chip[aria-pressed="true"] { color: var(--bg-main); background: var(--accent-green); }
+
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.site-footer { max-width: none; }
+.site-footer .footer-inner { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+.social { list-style: none; display: flex; gap: .75rem; margin: 0; padding: 0; }
+.social a { color: var(--text-secondary); display: inline-flex; padding: .35rem; border-radius: 6px; border: 1px solid var(--border-subtle); }
+.social a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.about-body { margin-top: 1.5rem; }
+.about-body p { margin: 0 0 1rem; }

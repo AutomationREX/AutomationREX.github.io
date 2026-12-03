@@ -1,0 +1,8 @@
+---
+import Tags from '../../../views/Tags.astro';
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'pt-pt' } }];
+}
+const { lang } = Astro.params;
+---
+<Tags lang={lang} />

@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import PostPage from '../../views/PostPage.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => p.data.lang === 'en');
+  return posts.map((p) => ({ params: { slug: p.data.translationKey }, props: { post: p } }));
+}
+const { post } = Astro.props;
+---
+<PostPage post={post} />

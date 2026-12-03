@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, urlFor, type Lang } from '../i18n/ui';
+interface Props { post: CollectionEntry<'posts'>; lang: Lang; }
+const { post, lang } = Astro.props;
+const href = urlFor(lang, `/posts/${post.data.translationKey}/`);
+---
+<article class="card">
+  <h2><a href={href}>{post.data.title}</a></h2>
+  <p class="meta">{ui[lang].published} {post.data.date.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  <p>{post.data.description}</p>
+</article>

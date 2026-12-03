@@ -1,0 +1,35 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { ui, urlFor, type Lang } from '../i18n/ui';
+interface Props { post: CollectionEntry<'posts'>; }
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const { Content } = await render(post);
+const all = await getCollection('posts');
+// Même article dans les autres langues : une seule clé de traduction
+const translations = all.filter((p) => p.data.translationKey === post.data.translationKey);
+const alternates = Object.fromEntries(
+  translations.map((p) => [p.data.lang, urlFor(p.data.lang as Lang, `/posts/${p.data.translationKey}/`)])
+) as Partial<Record<Lang, string>>;
+// Articles liés : même langue uniquement, au moins un tag commun
+const related = all
+  .filter((p) => p.data.lang === lang && p.id !== post.id)
+  .filter((p) => p.data.tags.some((t) => post.data.tags.includes(t)))
+  .slice(0, 3);
+---
+<Base lang={lang} title={post.data.title} description={post.data.description} alternates={alternates}>
+  <article class="post">
+    <h1>{post.data.title}</h1>
+    <p class="meta">{ui[lang].published} {post.data.date.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <ul class="tags">{post.data.tags.map((t) => <li>{t}</li>)}</ul>
+    <Content />
+  </article>
+  {related.length > 0 && (
+    <section class="related">
+      <h2>{ui[lang].related}</h2>
+      {related.map((p) => <PostCard post={p} lang={lang} />)}
+    </section>
+  )}
+</Base>

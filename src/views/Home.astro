@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { ui, urlFor, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const posts = (await getCollection('posts', (p) => p.data.lang === lang))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const alternates = { en: '/', fr: '/fr/', 'pt-pt': '/pt-pt/' } as const;
+---
+<Base lang={lang} title={ui[lang].siteTitle} alternates={alternates}>
+  <section class="hero">
+    <h1>{ui[lang].siteTitle}</h1>
+    <p>{ui[lang].tagline}</p>
+  </section>
+  {posts.slice(0, 10).map((p) => <PostCard post={p} lang={lang} />)}
+</Base>
