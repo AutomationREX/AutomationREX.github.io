@@ -1,12 +1,23 @@
-/* Charte iT-REXpert — section 8 du guide technique + règles des sections 3, 4 et 5 */
+/* Thème Jurassique iT-REXpert — jungle profonde, ambre fossile, rouge T-Rex.
+   Version d'origine de la charte conservée dans style-charte.css. */
 :root {
-  --bg-main: #070d14;
-  --bg-surface: #0f1a26;
-  --border-subtle: #1e3246;
-  --accent-green: #39d98a;
-  --accent-cyan: #22b8cf;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --jungle-deep: #08140d;
+  --jungle-mid: #10251a;
+  --jungle-leaf: #1b3a27;
+  --fossil: #d9c49a;
+  --amber: #e9a23b;
+  --fern: #8fb84a;
+  --rust: #c8502d;
+  --mud-line: #3a2e1f;
+
+  /* Alias utilisés par les composants existants */
+  --bg-main: var(--jungle-deep);
+  --bg-surface: var(--jungle-mid);
+  --border-subtle: var(--mud-line);
+  --accent-green: var(--fern);
+  --accent-cyan: var(--amber);
+  --text-primary: #f3ead6;
+  --text-secondary: #b9ab8a;
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -17,11 +28,12 @@
 
 body {
   background-color: var(--bg-main);
-  /* Motif discret de pistes de circuit imprimé, faible opacité */
+  /* Fond : halo de lumière de canopée + stries de terre */
   background-image:
-    linear-gradient(rgba(34, 184, 207, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57, 217, 138, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(ellipse at 15% -10%, rgba(143, 184, 74, 0.14), transparent 55%),
+    radial-gradient(ellipse at 95% 0%, rgba(233, 162, 59, 0.08), transparent 45%),
+    repeating-linear-gradient(115deg, rgba(58, 46, 31, 0.18) 0 2px, transparent 2px 28px);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   margin: 0;
@@ -30,89 +42,125 @@ body {
 
 .container { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
 
-h1, h2, h3, .brand-title { font-family: var(--font-display); }
+h1, h2, h3, .brand-title {
+  font-family: var(--font-display);
+  letter-spacing: .01em;
+}
 
 code, pre {
   font-family: var(--font-mono);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--jungle-deep);
+  border: 1px solid var(--mud-line);
   border-radius: 6px;
 }
-code { padding: 0 .3em; }
+code { padding: 0 .3em; color: var(--fossil); }
 pre { padding: 1rem; overflow: auto; }
 
-a { color: var(--accent-green); }
+a { color: var(--fern); }
 
 a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
 
+/* En-tête : bande de terre avec liseré ambre, comme une strate géologique */
 .site-header {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--jungle-mid);
+  border-bottom: 4px solid var(--amber);
+  box-shadow: 0 4px 0 var(--mud-line);
   padding: .75rem 0;
 }
-.bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.brand { color: var(--accent-green); font-family: var(--font-display); font-weight: 700; text-decoration: none; }
-nav a { margin-right: 1rem; color: var(--text-primary); text-decoration: none; }
-nav a:hover { color: var(--accent-cyan); }
-
-/* Sélecteur de langue visible (charte, section 5) */
-.lang-switch { display: flex; gap: .5rem; flex-wrap: wrap; }
-.lang-switch a {
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: .15rem .55rem;
-  font-size: .85rem;
+/* Une seule ligne sur ordinateur : marque, menu et langues. La barre suit la largeur de la bannière. */
+.site-header .container { max-width: 1100px; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+.brand {
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
-.lang-switch a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
-.lang-switch a[aria-current] { color: var(--bg-main); background: var(--accent-green); border-color: var(--accent-green); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+nav a {
+  white-space: nowrap;
+  color: var(--fossil);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: .1rem;
+}
+nav a:hover { color: var(--amber); border-bottom-color: var(--rust); }
+
+/* Sélecteur de langue : étiquettes type « plaques d'identification » */
+.lang-switch { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+.lang-switch a {
+  color: var(--fossil);
+  border: 1px solid var(--mud-line);
+  background: var(--jungle-deep);
+  border-radius: 4px;
+  padding: .15rem .5rem;
+  font-size: .8rem;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+.lang-switch a:hover { color: var(--amber); border-color: var(--amber); }
+.lang-switch a[aria-current] { color: var(--jungle-deep); background: var(--amber); border-color: var(--amber); }
 
 .banner { display: block; max-width: 1100px; margin: .75rem auto 0; padding: 0 1.25rem; }
-.banner img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-subtle); }
+.banner img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--mud-line);
+  box-shadow: 0 0 0 4px var(--jungle-mid), 0 0 0 5px var(--amber);
+}
 .hero { padding: 2.5rem 0 1rem; }
-.hero h1 { color: var(--accent-green); margin-bottom: .25rem; }
+.hero h1 { color: var(--amber); margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .03em; }
 
 .meta { color: var(--text-secondary); font-size: .9rem; }
 
-/* Cartes d'articles */
+/* Cartes : fiches de fouille, bordure à gauche couleur rouille */
 .card, .card-dino {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  background-color: var(--jungle-mid);
+  border: 1px solid var(--mud-line);
+  border-left: 4px solid var(--rust);
+  border-radius: 6px;
   padding: 1.25rem;
   margin: 1rem 0;
+  transition: border-color .15s ease, transform .15s ease;
 }
+.card:hover { border-left-color: var(--amber); transform: translateX(3px); }
 .card h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
-.card h2 a { color: var(--text-primary); text-decoration: none; }
-.card h2 a:hover { color: var(--accent-green); }
+.card h2 a { color: var(--fossil); text-decoration: none; }
+.card h2 a:hover { color: var(--amber); }
 
 .callout-sysadmin {
-  border-left: 3px solid var(--accent-green);
-  background-color: var(--bg-surface);
+  border-left: 3px solid var(--amber);
+  background-color: var(--jungle-leaf);
   padding: .9rem 1.1rem;
   border-radius: 0 6px 6px 0;
+  color: var(--fossil);
 }
 
 .btn-primary-dino {
-  background-color: var(--accent-green);
-  color: var(--bg-main);
+  background-color: var(--amber);
+  color: var(--jungle-deep);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   padding: .55rem 1rem;
   cursor: pointer;
 }
-.btn-primary-dino:hover { background-color: var(--accent-cyan); }
+.btn-primary-dino:hover { background-color: var(--fern); }
 
-/* Badges & tags (pilules sobres) */
+/* Badges & tags : pastilles « œuf de dinosaure » */
 .badge-devops, .tags li {
-  color: var(--accent-cyan);
-  border: 1px solid var(--accent-cyan);
+  color: var(--fossil);
+  background: var(--jungle-leaf);
+  border: 1px solid var(--fern);
   border-radius: 999px;
   padding: .2rem .65rem;
   font-family: var(--font-mono);
@@ -121,41 +169,45 @@ nav a:hover { color: var(--accent-cyan); }
 }
 .tags { display: flex; gap: .5rem; padding: 0; flex-wrap: wrap; }
 
-.post h1 { color: var(--text-primary); }
-.related { margin-top: 3rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem; }
+.post h1 { color: var(--fossil); }
+.related { margin-top: 3rem; border-top: 2px dashed var(--mud-line); padding-top: 1rem; }
 
 .site-footer {
   color: var(--text-secondary);
   font-size: .9rem;
   padding: 2rem 0;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--rust);
+  background: var(--jungle-deep);
   margin-top: 3rem;
 }
 
 .about { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-.avatar { width: 140px; height: 140px; border-radius: 50%; border: 2px solid var(--accent-green); object-fit: cover; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--amber); object-fit: cover; box-shadow: 0 0 0 4px var(--jungle-mid); }
 
 /* Recherche et nuage de tags */
 .search-box { display: flex; gap: .5rem; margin: 1.5rem 0 1rem; }
 .search-box input {
-  flex: 1; background: var(--bg-surface); color: var(--text-primary);
-  border: 1px solid var(--border-subtle); border-radius: 6px; padding: .55rem .8rem; font: inherit;
+  flex: 1; background: var(--jungle-deep); color: var(--text-primary);
+  border: 1px solid var(--mud-line); border-radius: 4px; padding: .55rem .8rem; font: inherit;
 }
-.search-box input:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+.search-box input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; justify-content: center; padding: 1rem; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface); }
+.tag-cloud {
+  display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; justify-content: center;
+  padding: 1rem; border: 1px dashed var(--fern); border-radius: 6px; background: var(--jungle-mid);
+}
 .tag-chip {
   background: none; border: none; cursor: pointer; font-family: var(--font-mono); line-height: 1.2;
-  color: var(--accent-cyan); padding: .15rem .3rem; border-radius: 4px;
+  color: var(--fern); padding: .15rem .3rem; border-radius: 4px;
 }
-.tag-chip:hover { color: var(--accent-green); }
-.tag-chip[aria-pressed="true"] { color: var(--bg-main); background: var(--accent-green); }
+.tag-chip:hover { color: var(--amber); }
+.tag-chip[aria-pressed="true"] { color: var(--jungle-deep); background: var(--amber); }
 
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .site-footer { max-width: none; }
 .site-footer .footer-inner { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
 .social { list-style: none; display: flex; gap: .75rem; margin: 0; padding: 0; }
-.social a { color: var(--text-secondary); display: inline-flex; padding: .35rem; border-radius: 6px; border: 1px solid var(--border-subtle); }
-.social a:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.social a { color: var(--fossil); display: inline-flex; padding: .35rem; border-radius: 4px; border: 1px solid var(--mud-line); }
+.social a:hover { color: var(--amber); border-color: var(--amber); }
 .about-body { margin-top: 1.5rem; }
 .about-body p { margin: 0 0 1rem; }
