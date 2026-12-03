@@ -17,7 +17,7 @@ const t = ui[lang];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · {t.siteTitle}</title>
+    <title>{title === t.siteTitle ? title : `${title} · ${t.siteTitle}`}</title>
     <meta name="description" content={description ?? t.tagline} />
     {Object.entries(alternates).map(([l, href]) => (
       <link rel="alternate" hreflang={l} href={href} />
